@@ -11,7 +11,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="./assets/portrait.webp" as="image" fetchpriority="high" media="(max-aspect-ratio: 17/20)">
 <link rel="preload" href="./assets/landscape.webp" as="image" fetchpriority="high" media="(min-aspect-ratio: 851/1000)">
-<link rel="preload" href="./view-24a135b7d3.js" as="script" fetchpriority="high">
+<link rel="preload" href="./view-b835871d8c.js" as="script" fetchpriority="high">
 
 <style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#10171c;color:#fff;font:14px/1.45 "Segoe UI","Microsoft YaHei UI","PingFang SC",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;--o:#ff893c;--paper:#fff;--edge:rgba(255,255,255,.22);--panel:rgba(19,24,28,.77);--pad:clamp(18px,2.7vw,52px)}
 button{background:none;color:inherit;cursor:pointer;padding:0;border:0;font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .16s,color .16s,transform .1s,border-color .16s;touch-action:none}
@@ -200,6 +200,93 @@ dialog p:last-child,details{color:#adb9c4;font-size:12px}#dismiss{position:absol
 .touch #side{right:max(8px,env(safe-area-inset-right))}
 }
 @media(max-width:350px){.touch .identity small{display:none}.touch .keyrow button{width:36px}}
+
+/* Keep the reveal control outside the foldable layer and clear of camera cutouts. */
+html.touch{--ui-top:max(8px,env(safe-area-inset-top));--ui-left:max(12px,env(safe-area-inset-left));--ui-right:max(12px,env(safe-area-inset-right));--ui-bottom:max(10px,env(safe-area-inset-bottom));--tab:58px}
+.touch header{left:var(--ui-left);right:calc(var(--ui-right) + var(--tab) + 7px);top:var(--ui-top);height:40px}
+.touch #utils{padding:1px;gap:0;background:#121c2682}
+.touch #utils button{width:34px;height:34px;min-width:0;font-size:12px}
+.touch #utils svg{width:16px;height:16px}
+.touch .identity img{width:76px}
+.touch .identity small{letter-spacing:.5px}
+.touch #hudToggle{position:absolute;top:var(--ui-top);right:var(--ui-right);width:var(--tab);height:40px;z-index:4;gap:3px;color:#fff;font-size:12px;font-weight:550;letter-spacing:.03em;text-shadow:0 1px 3px #09131b66;isolation:isolate;touch-action:manipulation}
+.touch #hudToggle:before{content:"";position:absolute;inset:3px 0;border-radius:24px;border:1px solid #ffffff36;background:#18212ac2;box-shadow:0 2px 8px #0001;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:-1}
+.touch #hudToggle svg{width:15px;height:15px;stroke-width:2.3;color:#ffb47f;transition:transform .22s}
+.touch #hudToggle[aria-expanded=false] svg{transform:rotate(180deg)}
+.touch #hudToggle[aria-expanded=false]:before{inset:5px 0;background:#121a228a}
+.touch #hud[hidden]+#hudToggle,.touch #rotateGuide:not([hidden])~#hudToggle{display:none}
+.touch #hud{overflow:hidden;overflow:clip;transition:opacity .22s,visibility 0s}
+.touch #hud.folded{opacity:0;visibility:hidden;transition:opacity .24s,visibility 0s .24s}
+.touch #hud.folded *{pointer-events:none!important}
+.touch #hud :is(header,#readout,#detail,#bar,#keys,#side,#transport){transition:translate .24s ease}
+.touch #hud.folded :is(header,#readout,#detail){translate:0 -14px}
+.touch #hud.folded :is(#bar,#keys,#side,#transport){translate:0 18px}
+.touch #shade{background:linear-gradient(#08121d70,transparent 16%,transparent 79%,#06111d59)}
+.touch #card:not(.compact){padding:4px;border-radius:14px;max-width:170px;background:#111c26b8}
+.touch #card:not(.compact) button{min-width:102px;min-height:35px;padding:6px 10px;font-size:13px;gap:7px}
+.touch #card:not(.compact) button svg{width:15px;height:15px}
+.touch #card .cap{font-size:11px;padding:4px 9px}
+.touch #card p{font-size:12px;line-height:1.4;padding:5px 9px}
+.touch #readout{padding:5px 12px;background:#121b24a1;gap:7px;font-size:12px}
+.touch #readout b{font-size:12px}
+.touch #readout span:before{height:5px;width:5px;margin-right:7px}
+.touch #point.near:not(.edge-left,.edge-right){width:38px;height:38px;border-color:transparent;background:transparent}
+.touch #point.near:before{inset:7px}
+.touch #point.near span{width:7px;height:7px}
+.touch #link{stroke-width:1;stroke:#ffffffaf}
+@media(orientation:portrait) and (max-width:570px){
+ .touch .identity :is(div,i){display:none}
+ .touch #readout{top:calc(var(--ui-top) + 48px)}
+ .touch #detail{top:calc(var(--ui-top) + 82px);padding:3px;gap:1px}
+ .touch #detail button{font-size:12px;padding:6px 8px;min-height:33px}
+ .touch #bar{padding:4px}
+ .touch #bar button{gap:2px;padding:6px 0}
+ .touch #bar svg{height:16px;width:16px}
+ .touch #card.four-actions{max-width:calc(100vw - 24px)}
+ .touch #card.four-actions .anim{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+ .touch #card.four-actions .cap{grid-column:1/-1}
+ .touch #card.four-actions button{min-height:37px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .touch .identity :is(div,i){display:none}
+ .touch .identity img{width:72px}
+ .touch #readout{top:calc(var(--ui-top) + 6px)}
+ .touch #detail{left:var(--ui-left);top:calc((100% + var(--ui-top) - var(--ui-bottom) - 76px) / 2);transform:translateY(-50%);padding:3px;gap:0;flex-direction:column;align-items:stretch;border-radius:15px;background:#14202ba6}
+ .touch #detail button{height:clamp(30px,9.5vh,36px);padding:0 10px;gap:3px;border-radius:11px;font-size:12px;letter-spacing:0}
+ .touch #detail svg{width:14px;height:14px}
+ .touch #detail button:active{transform:scale(.96)}
+ .touch #bar,.touch #side,.touch #keys{bottom:var(--ui-bottom)}
+ .touch #bar{gap:1px;padding:3px;background:#131d27b8}
+ .touch #bar button{flex-direction:row;min-height:35px;gap:5px;padding:5px clamp(7px,1.35vw,13px);letter-spacing:0}
+ .touch #bar button span{font-size:12px}
+ .touch #bar button svg{width:15px;height:15px}
+ .touch #side{right:var(--ui-right);flex-direction:row;gap:5px}
+ .touch #side button{height:37px;width:37px}
+ .touch #side #slow{width:50px;font-size:13px}
+ .touch #rates{bottom:calc(100% + 5px);right:-42px}
+ .touch #keys{left:var(--ui-left);gap:3px}
+ .touch .keyrow{gap:3px}
+ .touch .keyrow button{width:clamp(34px,4.7vw,40px);height:clamp(33px,9.6vh,38px);border-radius:9px;border-color:#ffffff48;background:#10202f57;box-shadow:0 2px 0 #0814243d;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+ .touch .keyrow svg{width:18px;height:18px;stroke-width:2.1}
+ .touch .keyrow button.elevation span,.touch .keyrow button[data-key=Shift]{font-size:12px}
+ .touch .keyrow button[data-key=Shift]{height:30px}
+ .touch #transport{height:35px;bottom:calc(var(--ui-bottom) + 48px);gap:6px;padding:2px 10px 2px 4px}
+ .touch #status{bottom:calc(var(--ui-bottom) + 49px);max-width:52vw;font-size:12px;padding:6px 12px}
+ .touch #status.during{bottom:calc(var(--ui-bottom) + 88px)}
+}
+@media(orientation:landscape) and (max-height:550px) and (max-width:700px){
+ .touch #bar button svg{display:none}
+ .touch #bar button{padding-inline:9px}
+ .touch #bar button span{font-size:12px}
+ .touch #readout{left:44%;max-width:32vw}
+ .touch #readout span{overflow:hidden;text-overflow:ellipsis}
+}
+@media(orientation:landscape) and (max-height:315px){
+ .touch #detail{flex-flow:row wrap;width:170px;top:calc(var(--ui-top) + 44px);transform:none}
+ .touch #detail button{flex:0 0 50%;padding:0 3px}
+ .touch #detail svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){.touch #hud,.touch #hud.folded,.touch #hud *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -274,6 +361,9 @@ dialog p:last-child,details{color:#adb9c4;font-size:12px}#dismiss{position:absol
  <button data-spot="handle" data-t="drive"></button><button data-spot="guard" data-t="guard"></button><button data-spot="top" data-t="top"></button>
 </div>
 </div>
+<button id="hudToggle" type="button" aria-controls="hud" aria-expanded="true" hidden>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg><span></span>
+</button>
 <dialog id="info">
  <button id="dismiss" data-icon="cross" aria-label="Close"></button>
  <small>OAOSM　 /　 ND018-14FR</small>
@@ -304,6 +394,6 @@ dialog p:last-child,details{color:#adb9c4;font-size:12px}#dismiss{position:absol
   },true)
 })()
 </script>
-<script id="viewerScript" src="./view-24a135b7d3.js"></script>
+<script id="viewerScript" src="./view-b835871d8c.js"></script>
 </body></html>
 
