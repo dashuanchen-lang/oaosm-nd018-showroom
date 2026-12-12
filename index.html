@@ -11,8 +11,18 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="./assets/portrait.webp" as="image" fetchpriority="high" media="(max-aspect-ratio: 17/20)">
 <link rel="preload" href="./assets/landscape.webp" as="image" fetchpriority="high" media="(min-aspect-ratio: 851/1000)">
-<link rel="preload" href="./view-b835871d8c.js" as="script" fetchpriority="high">
-
+<link rel="preload" href="./view-51de86cb23.js" as="script" fetchpriority="high">
+<script>
+ document.addEventListener('load',function startRoom(e){
+   if(!e.target.matches?.('.drawing img'))return
+   document.removeEventListener('load',startRoom,true)
+   if(document.documentElement.hasAttribute('data-scene-started'))return
+   var link=document.createElement('link')
+   link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.fetchPriority='low'
+   link.href='./assets/salon-50fdae42a7.bin'
+   document.head.appendChild(link)
+ },true)
+ </script>
 <style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#10171c;color:#fff;font:14px/1.45 "Segoe UI","Microsoft YaHei UI","PingFang SC",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;--o:#ff893c;--paper:#fff;--edge:rgba(255,255,255,.22);--panel:rgba(19,24,28,.77);--pad:clamp(18px,2.7vw,52px)}
 button{background:none;color:inherit;cursor:pointer;padding:0;border:0;font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .16s,color .16s,transform .1s,border-color .16s;touch-action:none}
 button:hover{background:rgba(255,255,255,.16)}button:active{transform:translateY(2px)}button:focus-visible{outline:2px solid var(--o);outline-offset:3px}button svg{width:20px;height:20px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;fill:none;flex:none}
@@ -394,6 +404,6 @@ html.touch{--ui-top:max(8px,env(safe-area-inset-top));--ui-left:max(12px,env(saf
   },true)
 })()
 </script>
-<script id="viewerScript" src="./view-b835871d8c.js"></script>
+<script id="viewerScript" src="./view-51de86cb23.js"></script>
 </body></html>
 
