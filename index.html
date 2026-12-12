@@ -11,7 +11,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="./assets/portrait.webp" as="image" fetchpriority="high" media="(max-aspect-ratio: 17/20)">
 <link rel="preload" href="./assets/landscape.webp" as="image" fetchpriority="high" media="(min-aspect-ratio: 851/1000)">
-<link rel="preload" href="./view-8f89d0f7e3.js" as="script" fetchpriority="high">
+<link rel="preload" href="./view-24a135b7d3.js" as="script" fetchpriority="high">
 
 <style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#10171c;color:#fff;font:14px/1.45 "Segoe UI","Microsoft YaHei UI","PingFang SC",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;--o:#ff893c;--paper:#fff;--edge:rgba(255,255,255,.22);--panel:rgba(19,24,28,.77);--pad:clamp(18px,2.7vw,52px)}
 button{background:none;color:inherit;cursor:pointer;padding:0;border:0;font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .16s,color .16s,transform .1s,border-color .16s;touch-action:none}
@@ -95,7 +95,7 @@ dialog p:last-child,details{color:#adb9c4;font-size:12px}#dismiss{position:absol
 .identity i{display:none}.identity img{width:83px}#title{display:none}.identity small{font-size:10px;letter-spacing:1px}
 #side,#keys{bottom:calc(90px + env(safe-area-inset-bottom))}#keys{scale:.84}#card button{min-width:108px}
 #point.near{width:27px;height:27px}#readout{top:63px}#detail{top:103px}#status{bottom:calc(145px + env(safe-area-inset-bottom))}}
-@media(max-height:520px) and (min-width:571px){#keys,#side{bottom:18px}#bar button{padding:6px 10px}#readout{top:16px}#detail{top:62px}#status{bottom:86px}#keys{scale:.78}.identity div,.identity i{display:none}#card button{padding:6px 10px}}
+@media(max-height:520px) and (orientation:landscape){#keys,#side{bottom:18px}#bar button{padding:6px 10px}#readout{top:16px}#detail{top:62px}#status{bottom:86px}#keys{scale:.78}.identity div,.identity i{display:none}#card button{padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important}}
 
 
@@ -105,7 +105,7 @@ dialog p:last-child,details{color:#adb9c4;font-size:12px}#dismiss{position:absol
 #scrub{width:min(230px,42vw);height:22px;accent-color:#ff904b;cursor:pointer;touch-action:none}
 #status.during{bottom:calc(5vh + 128px)}
 @media(max-width:800px){#transport{bottom:104px}#status.during{bottom:155px}}
-@media(max-width:570px){
+@media(max-width:570px) and (orientation:portrait){
 #transport{bottom:calc(212px + env(safe-area-inset-bottom))}
 #status,#status.during{bottom:calc(119px + env(safe-area-inset-bottom));left:calc(50% + 40px);max-width:calc(100vw - 210px);width:max-content;line-height:1.5;padding:8px 10px;border-radius:14px;overflow-wrap:anywhere}
 }
@@ -153,6 +153,53 @@ dialog p:last-child,details{color:#adb9c4;font-size:12px}#dismiss{position:absol
 #side #rates button[aria-pressed=true]{color:#1c1009;background:#ff9953;font-weight:600}
 @media(max-height:380px){#rates{bottom:0;right:calc(100% + 6px)}#side #rates button{height:30px}}
 @media(max-width:570px){#side #slow{width:49px;font-size:13px}}
+
+/* Touch-specific controls. The room stays in view through a 20% black veil. */
+#rotateGuide,#rotateGuide:hover,#rotateGuide:active{position:absolute;inset:0;width:100%;height:100%;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:rgba(0,0,0,.2);color:white;transform:none;cursor:pointer;touch-action:manipulation;border:0;text-shadow:0 1px 4px #061320eb,0 2px 14px #001523d1}
+#rotateGuide{animation:veil .45s ease-out both}
+#rotateGuide:not([hidden]) + #hud{visibility:hidden}
+#rotateGuide>*{pointer-events:none}
+#rotateGuide strong{font-size:clamp(26px,7vw,36px);letter-spacing:.045em;font-weight:650}
+#rotateGuide span{font-size:clamp(18px,4.9vw,24px);letter-spacing:.02em;font-weight:600}
+#rotateGuide small{font-size:14px;letter-spacing:.035em;font-weight:500;margin-top:18px;background:#0d1d2c75;border:1px solid #ffffff48;padding:7px 17px;border-radius:24px;backdrop-filter:blur(9px)}
+#rotateGuide .rotateArt{width:clamp(135px,43vw,195px);height:auto;max-height:33vh;margin:clamp(12px,3.1vh,30px) 0;overflow:visible;stroke-width:initial;filter:drop-shadow(0 2px 3px #0c151eb5) drop-shadow(0 3px 12px #102a3ca6)}
+.handset{transform-origin:92px 92px;animation:turnDevice 2.7s cubic-bezier(.55,0,.18,1) infinite}
+@keyframes turnDevice{0%,14%{transform:rotate(0)}51%,76%{transform:rotate(90deg)}97%,100%{transform:rotate(0)}}
+@keyframes veil{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#rotateGuide .handset{animation:none;transform:rotate(65deg)}}
+.touch #hint,.touch .elevation b{display:none}
+.touch #keys{scale:1;gap:5px}
+.touch .keyrow{gap:5px}
+.touch .keyrow button{width:40px;min-width:0;height:38px;line-height:1;border-radius:10px}
+.touch .keyrow button[data-key=Shift]{width:100%;height:32px;letter-spacing:.06em;font-weight:550;font-size:14px}
+.touch .keyrow button.elevation span{font-size:13px}
+.touch .keyrow svg{width:22px;height:22px;stroke-width:2.3;pointer-events:none}
+@media(max-width:570px) and (orientation:portrait){
+.touch #transport{bottom:calc(218px + env(safe-area-inset-bottom))}
+.touch #status,.touch #status.during{left:calc(50% + 41px);max-width:calc(100vw - 229px);padding:6px 8px}
+}
+@media(max-height:550px) and (orientation:landscape){
+.touch #keys,.touch #side{bottom:max(14px,env(safe-area-inset-bottom))}
+.touch #keys{left:max(14px,env(safe-area-inset-left))}
+.touch #side{right:max(14px,env(safe-area-inset-right))}
+.touch #bar{bottom:max(14px,env(safe-area-inset-bottom));width:auto}
+.touch #bar button{padding:6px 11px}
+.touch .keyrow button{width:clamp(34px,5vw,44px);height:clamp(34px,10vh,42px)}
+.touch #bar button span{font-size:12px}
+.touch #transport{bottom:calc(83px + env(safe-area-inset-bottom))}
+.touch header{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right))}
+}
+@media(max-width:700px) and (orientation:landscape){
+.touch #bar{gap:0;padding:4px}
+.touch #bar button{padding:6px 7px}
+.touch #bar button span{font-size:11px}
+.touch #keys,.touch .keyrow{gap:3px}
+.touch #keys{left:max(8px,env(safe-area-inset-left))}
+.touch #transport{gap:4px}
+.touch #scrub{width:24vw}
+.touch #side{right:max(8px,env(safe-area-inset-right))}
+}
+@media(max-width:350px){.touch .identity small{display:none}.touch .keyrow button{width:36px}}
 </style>
 </head>
 <body>
@@ -165,6 +212,21 @@ dialog p:last-child,details{color:#adb9c4;font-size:12px}#dismiss{position:absol
   <div class="count"><span id="phase">正在载入湖景客厅</span><b id="percent">0%</b></div><div id="webTip" hidden>无法进入时，请从右上角菜单选择「在浏览器打开」。</div><noscript>请在系统浏览器中打开分享链接，附件预览可能不支持交互。</noscript><small id="detailError"></small><button id="retry" hidden>重新加载</button></div>
 </div>
 <button id="skip" hidden>跳过片头</button>
+<button id="rotateGuide" hidden type="button" aria-describedby="landscapeAdvice">
+ <strong data-t="rotateDevice">请旋转手机</strong>
+ <svg class="rotateArt" viewBox="0 0 184 184" aria-hidden="true">
+  <g class="handset" fill="none" stroke="white" stroke-linecap="round">
+   <rect x="62" y="34" width="60" height="116" rx="10" fill="#112134" fill-opacity=".32" stroke-width="3.2"/>
+   <path d="M85 42H99M84 142H100" stroke-width="3.2"/>
+  </g>
+  <g fill="none" stroke="#ffb640" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M106 23a70 70 0 0 1 55 55m-13-10 13 10 8-15"/>
+   <path d="M78 161a70 70 0 0 1-55-55m13 10-13-10-8 15"/>
+  </g>
+ </svg>
+ <span id="landscapeAdvice" data-t="landscape">横屏观看效果更佳</span>
+ <small data-t="tapContinue">轻触任意位置继续</small>
+</button>
 <div id="hud" hidden>
 <div id="shade"></div>
 <header>
@@ -242,6 +304,6 @@ dialog p:last-child,details{color:#adb9c4;font-size:12px}#dismiss{position:absol
   },true)
 })()
 </script>
-<script id="viewerScript" src="./view-8f89d0f7e3.js"></script>
+<script id="viewerScript" src="./view-24a135b7d3.js"></script>
 </body></html>
 
