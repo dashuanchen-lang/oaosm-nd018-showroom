@@ -11,7 +11,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="./assets/portrait.webp" as="image" fetchpriority="high" media="(max-aspect-ratio: 17/20) and (pointer:fine)">
 <link rel="preload" href="./assets/landscape.webp" as="image" fetchpriority="high" media="(min-aspect-ratio: 851/1000), (pointer:coarse)">
-<link rel="preload" href="./view-ab58d36956.js" as="script" fetchpriority="high">
+<link rel="preload" href="./view-b16e1160f1.js" as="script" fetchpriority="high">
 <script>
 // Run before first paint. A locked portrait browser can still display a wide
 // stage. All renderer, hit-test and pointer coordinates stay in stage space.
@@ -82,7 +82,7 @@ button:hover{background:rgba(255,255,255,.16)}button:active{transform:translateY
 .touch :is(#licenses,#licenses *,a[href],a[href] *,textarea,select,input:not([type=range]),[contenteditable=true],[contenteditable=true] *){
  -webkit-touch-callout:default;-webkit-user-select:text;user-select:text;-webkit-user-drag:auto
 }
-.touch #keys [data-key] *{pointer-events:none}
+
 #view,#hud,#shade,#boot,#link{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
 #view{display:block;cursor:grab}#view:active{cursor:grabbing}
 #boot{display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#1e3441,#0c1920 50%,#071016 96%);z-index:8;transition:opacity .45s}
@@ -215,20 +215,11 @@ header{position:absolute;left:var(--pad);right:var(--pad);top:max(var(--safe-top
 @media(max-width:570px) and (max-height:570px),(max-width:570px) and (pointer:fine){#side #slow{width:49px;font-size:13px}}
 
 /* Touch-specific controls share the same logical landscape size in either physical orientation. */
-.touch .elevation b{display:none}
-.touch #keys{scale:1;gap:5px}
-.touch .keyrow{gap:5px}
-.touch .keyrow button{width:40px;min-width:0;height:38px;line-height:1;border-radius:10px}
-.touch .keyrow button[data-key=Shift]{width:100%;height:32px;letter-spacing:.06em;font-weight:550;font-size:14px}
-.touch .keyrow button.elevation span{font-size:13px}
-.touch .keyrow svg{width:22px;height:22px;stroke-width:2.3;pointer-events:none}
 @media(max-height:550px),(max-width:550px){
-.touch #keys,.touch #side{bottom:max(14px,var(--safe-bottom))}
-.touch #keys{left:max(14px,var(--safe-left))}
+.touch #side{bottom:max(14px,var(--safe-bottom))}
 .touch #side{right:max(14px,var(--safe-right))}
 .touch #bar{bottom:max(14px,var(--safe-bottom));width:auto}
 .touch #bar button{padding:6px 11px}
-.touch .keyrow button{width:clamp(34px,calc(5 * var(--vw)),44px);height:clamp(34px,calc(10 * var(--vh)),42px)}
 .touch #bar button span{font-size:12px}
 .touch #transport{bottom:calc(83px + var(--safe-bottom))}
 .touch header{left:max(14px,var(--safe-left));right:max(14px,var(--safe-right))}
@@ -237,17 +228,15 @@ header{position:absolute;left:var(--pad);right:var(--pad);top:max(var(--safe-top
 .touch #bar{gap:0;padding:4px}
 .touch #bar button{padding:6px 7px}
 .touch #bar button span{font-size:11px}
-.touch #keys,.touch .keyrow{gap:3px}
-.touch #keys{left:max(8px,var(--safe-left))}
 .touch #transport{gap:4px}
 .touch #scrub{width:calc(24 * var(--vw))}
 .touch #side{right:max(8px,var(--safe-right))}
 }
-@media(max-width:350px) and (max-height:350px){.touch .identity small{display:none}.touch .keyrow button{width:36px}}
+@media(max-width:350px) and (max-height:350px){.touch .identity small{display:none}}
 
 /* Keep the reveal control outside the foldable layer and clear of camera cutouts. */
 html.touch{--ui-top:max(8px,var(--safe-top));--ui-left:max(12px,var(--safe-left));--ui-right:max(12px,var(--safe-right));--ui-bottom:max(10px,var(--safe-bottom));--tab:58px}
-.touch header{left:var(--ui-left);right:calc(var(--ui-right) + var(--tab) + 7px);top:var(--ui-top);height:40px}
+.touch header{z-index:3;left:var(--ui-left);right:calc(var(--ui-right) + var(--tab) + 7px);top:var(--ui-top);height:40px}
 .touch #utils{padding:1px;gap:0;background:#121c2682}
 .touch #utils button{width:34px;height:34px;min-width:0;font-size:12px}
 .touch #utils svg{width:16px;height:16px}
@@ -262,8 +251,8 @@ html.touch{--ui-top:max(8px,var(--safe-top));--ui-left:max(12px,var(--safe-left)
 .touch #hud{overflow:hidden;overflow:clip;transition:opacity .22s,visibility 0s}
 .touch #hud.folded{opacity:0;visibility:hidden;transition:opacity .24s,visibility 0s .24s}
 .touch #hud.folded *{pointer-events:none!important}
-.touch #hud :is(header,#readout,#detail,#bar,#keys,#side,#transport){transition:translate .24s ease}
-.touch #hud.folded :is(header,#readout,#detail){translate:0 -14px}
+.touch #hud :is(header,#boost,#readout,#detail,#bar,#keys,#side,#transport){transition:translate .24s ease}
+.touch #hud.folded :is(header,#boost,#readout,#detail){translate:0 -14px}
 .touch #hud.folded :is(#bar,#keys,#side,#transport){translate:0 18px}
 .touch #shade{background:linear-gradient(#08121d70,transparent 16%,transparent 79%,#06111d59)}
 .touch #card:not(.compact){padding:4px;border-radius:14px;max-width:170px;background:#111c26b8}
@@ -295,12 +284,6 @@ html.touch{--ui-top:max(8px,var(--safe-top));--ui-left:max(12px,var(--safe-left)
  .touch #side button{height:37px;width:37px}
  .touch #side #slow{width:50px;font-size:13px}
  .touch #rates{bottom:calc(100% + 5px);right:-42px}
- .touch #keys{left:var(--ui-left);gap:3px}
- .touch .keyrow{gap:3px}
- .touch .keyrow button{width:clamp(34px,calc(4.7 * var(--vw)),40px);height:clamp(33px,calc(9.6 * var(--vh)),38px);border-radius:9px;border-color:#ffffff48;background:#10202f57;box-shadow:0 2px 0 #0814243d;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
- .touch .keyrow svg{width:18px;height:18px;stroke-width:2.1}
- .touch .keyrow button.elevation span,.touch .keyrow button[data-key=Shift]{font-size:12px}
- .touch .keyrow button[data-key=Shift]{height:30px}
  .touch #transport{height:35px;bottom:calc(var(--ui-bottom) + 48px);gap:6px;padding:2px 10px 2px 4px}
  .touch #status{bottom:calc(var(--ui-bottom) + 49px);max-width:calc(52 * var(--vw));font-size:12px;padding:6px 12px}
  .touch #status.during{bottom:calc(var(--ui-bottom) + 88px)}
@@ -382,6 +365,65 @@ html.touch{--ui-top:max(8px,var(--safe-top));--ui-left:max(12px,var(--safe-left)
  .touch .lesson{padding:3px 0}
  .touch .lesson-art{margin:0}
  .touch .guide-bottom{margin-top:4px;padding:0}
+}
+
+/* Anchored thumb pad. Dimensions are measured on the horizontal stage. */
+html.touch{
+ --boost-size:clamp(48px,calc(14 * var(--vh)),58px);
+ --stick-size:clamp(92px,min(calc(28 * var(--vh)),calc(15 * var(--vw))),126px);
+ --stick-inset:clamp(4px,calc(1.5 * var(--vw)),16px)
+}
+.touch #keys{
+ display:block;scale:1;left:calc(var(--ui-left) + var(--stick-inset));bottom:calc(var(--ui-bottom) + var(--stick-inset));
+ z-index:2;width:var(--stick-size);height:var(--stick-size)
+}
+#stick{
+ position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;
+ pointer-events:auto;touch-action:none;color:#fff;
+ background:radial-gradient(circle,#0c172255 26%,#11213377 63%,#20314655 100%);
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+ box-shadow:inset 0 0 0 1px #ffffff90,inset 0 1px 12px #ffffff25,0 3px 14px #10151d27
+}
+#stick *,#boost *{pointer-events:none}
+#stick svg,#stickAim{position:absolute;inset:0;width:100%;height:100%}
+#stick svg{filter:drop-shadow(0 1px 2px #10182055)}
+#stickKnob{width:35%;height:35%;display:block;border-radius:50%;
+ background:linear-gradient(145deg,#ffffffed,#dae1e7aa);
+ box-shadow:0 2px 8px #08152170,inset 0 0 0 1px #ffffffcc;
+ transition:transform .13s ease-out}
+#stick.active #stickKnob{transition:none;background:linear-gradient(145deg,#ffc080,#ff8230);
+ box-shadow:0 0 15px #ff7d3480,inset 0 0 0 1px #ffdbb6}
+#stickAim{opacity:0;border-radius:50%;background:conic-gradient(from -42deg,#ff9b4900,#ff953c77 42deg,#ff9b4900 84deg)}
+#stickAim:after{content:'';position:absolute;width:10%;height:10%;top:1%;left:45%;border-radius:50%;background:#ffac64;box-shadow:0 0 7px #ff912d}
+#stick.moving #stickAim{opacity:1}
+.touch #boost{
+ position:absolute;z-index:2;left:calc(var(--ui-left) + var(--stick-inset) + 9px);top:calc(var(--ui-top) + 41px);
+ width:var(--boost-size);height:var(--boost-size);padding:0;gap:1px;touch-action:none;flex-direction:column;
+ border-radius:50%;font-size:12px;line-height:1.1;font-weight:600;
+ border:1px solid #ffffff5c;background:#13213199;box-shadow:0 2px 10px #101b2522;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)
+}
+#boost svg{width:19px;height:18px;stroke-width:2.6;color:#ffb070}
+.touch:lang(en) #boost span{font-size:11px}
+.touch #boost.down{background:#ff9147;color:#211307;box-shadow:inset 0 2px 3px #692a1344,0 0 15px #ff8b3655;transform:scale(.96)}
+.touch #boost.down svg{color:inherit}
+@media(max-height:550px),(max-width:550px){
+ .touch #detail{top:calc(var(--ui-top) + 50px + var(--boost-size));left:calc(var(--ui-left) + var(--stick-inset));transform:none}
+ .touch #detail button{height:clamp(30px,calc(8.1 * var(--vh)),36px)}
+}
+@media(max-height:455px),(max-width:455px){
+ .touch #detail{display:grid;grid-template-columns:1fr 1fr;gap:1px;width:auto}
+ .touch #detail button{padding-inline:8px}
+}
+@media(max-width:600px) and (max-height:600px){
+ .touch #bar{width:auto;gap:1px}
+ .touch #bar button{flex:none;padding:5px 7px}
+ .touch #bar button span{font-size:11px}
+}
+@media(max-width:550px) and (max-height:550px){
+ .touch #bar button{padding-inline:5px}
+ .touch #side{flex-direction:column}
+ .touch #rates{right:calc(100% + 6px);bottom:0}
 }
 </style>
 </head>
@@ -479,6 +521,6 @@ html.touch{--ui-top:max(8px,var(--safe-top));--ui-left:max(12px,var(--safe-left)
   },true)
 })()
 </script>
-<script id="viewerScript" src="./view-ab58d36956.js"></script>
+<script id="viewerScript" src="./view-b16e1160f1.js"></script>
 </body></html>
 
